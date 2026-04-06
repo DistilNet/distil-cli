@@ -43,7 +43,27 @@ You can also store config in `~/.distil/config.json`:
 ```bash
 make test
 make build
-./distil version
+./bin/distil version
+```
+
+## Release Artifacts
+
+`distil-app` expects these files for local installer testing and production releases:
+
+```text
+dist/distil-darwin-amd64
+dist/distil-darwin-arm64
+dist/distil-linux-amd64
+dist/distil-linux-arm64
+dist/distil-windows-amd64.exe
+dist/distil-windows-arm64.exe
+```
+
+Build them with:
+
+```bash
+make build-artifacts
+make checksums
 ```
 
 ## Design
@@ -52,4 +72,3 @@ make build
 - The command surface is small and verb-oriented.
 - Auth resolution is explicit: flags, then env, then config file.
 - Output defaults to stdout so the CLI composes naturally with pipes.
-
